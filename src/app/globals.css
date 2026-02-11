@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f5f9fc;
+  --foreground: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 10% 10%, #e0f2fe 0, transparent 35%),
+    radial-gradient(circle at 90% 20%, #fef3c7 0, transparent 30%),
+    var(--background);
+  color: var(--foreground);
+  font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
+
+.aurora {
+  position: absolute;
+  pointer-events: none;
+  filter: blur(42px);
+  opacity: 0.45;
+  animation: auroraDrift 14s ease-in-out infinite;
+}
+
+.aurora-a {
+  top: 12%;
+  left: -12%;
+  width: 52vw;
+  height: 16vh;
+  background: linear-gradient(120deg, rgba(255, 182, 193, 0.42), rgba(255, 226, 160, 0.28));
+}
+
+.aurora-b {
+  top: 34%;
+  right: -10%;
+  width: 48vw;
+  height: 14vh;
+  background: linear-gradient(120deg, rgba(255, 200, 170, 0.36), rgba(255, 236, 180, 0.3));
+  animation-delay: 3.2s;
+}
+
+.aurora-c {
+  bottom: 8%;
+  left: 18%;
+  width: 44vw;
+  height: 13vh;
+  background: linear-gradient(120deg, rgba(255, 210, 190, 0.26), rgba(255, 190, 225, 0.3));
+  animation-delay: 6.4s;
+}
+
+.star-dot {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 10px rgba(255, 206, 220, 0.75);
+  animation: starTwinkle ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0% {
+    opacity: 0.28;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0.3;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes auroraDrift {
+  0% {
+    transform: translateX(-3%) translateY(0%) rotate(-2deg);
+  }
+  50% {
+    transform: translateX(3%) translateY(-10%) rotate(1.5deg);
+  }
+  100% {
+    transform: translateX(-2%) translateY(2%) rotate(-1deg);
+  }
+}
+
+.script-panel {
+  container-type: inline-size;
+}
+
+.script-scroll {
+  --cols: 2;
+  --gap: 1.5rem;
+  height: calc(((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols)) * 2 + var(--gap));
+  overflow-y: auto;
+}
+
+.script-grid {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+}
+
+.script-card {
+  aspect-ratio: 1 / 1;
+}
+
+@media (min-width: 1024px) {
+  .script-scroll {
+    --cols: 4;
+  }
+}
+
+.character-stage .material-slot {
+  position: absolute;
+  transition: transform 220ms ease;
+}
+
+.character-stage .material-slot:hover {
+  transform: translateY(-4px);
+}
+
+.character-stage .slot-main {
+  left: 30%;
+  top: 8%;
+  width: 40%;
+  height: 86%;
+  z-index: 6;
+}
+
+.character-stage .slot-left-top {
+  left: 4%;
+  top: 10%;
+  width: 29%;
+  height: 62%;
+  z-index: 5;
+}
+
+.character-stage .slot-right-top {
+  right: 3%;
+  top: 9%;
+  width: 28%;
+  height: 64%;
+  z-index: 5;
+}
+
+.character-stage .slot-left-bottom {
+  left: 8%;
+  bottom: 1%;
+  width: 26%;
+  height: 50%;
+  z-index: 4;
+}
+
+.character-stage .slot-right-bottom {
+  right: 8%;
+  bottom: 2%;
+  width: 26%;
+  height: 50%;
+  z-index: 4;
+}
+
+.character-stage .slot-back {
+  left: 42%;
+  bottom: 0%;
+  width: 24%;
+  height: 48%;
+  opacity: 0.72;
+  z-index: 3;
+}
+
+@media (max-width: 768px) {
+  .character-stage {
+    height: 500px;
+  }
+  .character-stage .slot-main {
+    left: 24%;
+    width: 52%;
+  }
+  .character-stage .slot-left-top,
+  .character-stage .slot-right-top {
+    width: 30%;
+  }
+}
